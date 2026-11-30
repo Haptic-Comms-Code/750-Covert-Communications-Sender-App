@@ -71,21 +71,13 @@ function interval(){
     let previous = null;
     let lastTime = -Infinity;
     let ticks = 0;
-    let detectingStartMessage = true;
 
     intervalID = setInterval(() => {
         const receiverValues = receiver(previous, lastTime);
         lastTime = receiverValues[0];
         previous = receiverValues[1];
 
-        // ignore the very first tick, as it always reports 0.
-        if (ticks == 0){
-            displayStatus.innerHTML = "Starting...";
-        } else {
-            displayStatus.innerHTML = ticks;
-        }
-        ticks += 1;
-
+        displayStatus.innerHTML = ticks++;
         binaryOutput += isVibrating(lastTime) ? "1" : "0";
 
         console.log("Output: " + binaryOutput);
