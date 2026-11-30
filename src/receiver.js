@@ -91,25 +91,11 @@ function interval(){
         console.log("Output: " + binaryOutput);
         console.log("Sensor (X Y Z): " + accelerometer.x + " " + accelerometer.y + " " + accelerometer.z);
 
-        // We wait for a series of 8 vibrations ("11111111")
-        // before we start collecting information data.
-        // Discard anything that is not a series of 8 vibrations.
-        if (detectingStartMessage == true){
-            if (binaryOutput.includes("0") == true){
-                binaryOutput = "";
-            } 
-            if (binaryOutput == "11111111"){
-                detectingStartMessage = false;
-                binaryOutput = "";
-            }
-        } else {
-            if (binaryOutput.length == 8){
-                message = binToString(binaryOutput, message);
-                console.log("Message so far: " + message);
-                displayStatus.innerHTML = binaryOutput;
-                displayMessage.innerHTML = message;
-                binaryOutput = "";
-            }
+        if (binaryOutput.length == 8){
+            message = binToString(binaryOutput, message);
+            console.log("Message so far: " + message);
+            displayMessage.innerHTML = binaryOutput;
+            binaryOutput = "";
         }
     }, RECEIVE_WINDOW);
 }
