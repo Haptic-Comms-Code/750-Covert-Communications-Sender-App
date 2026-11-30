@@ -51,7 +51,8 @@ function binToString(binaryOutput, message){
 
 function receiver(previous, lastTime){
     if(!baseline){
-        baseline = {x: accelerometer.x , y: accelerometer.y, z: accelerometer.z}
+        baseline = {x: accelerometer.x , y: accelerometer.y, z: accelerometer.z};
+    }
     if (previous){
         const difference = Math.hypot(
             accelerometer.x - baseline.x,
