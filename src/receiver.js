@@ -59,7 +59,7 @@ function receiver(previous, lastTime){
             accelerometer.y - baseline.y,
             accelerometer.z - baseline.z
         );
-        if (difference >= vibeThreshold){
+        if (difference > vibeThreshold){
             console.log("Time Updated: " + performance.now())
             lastTime = performance.now();
         }
